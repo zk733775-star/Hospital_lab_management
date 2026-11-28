@@ -6,18 +6,15 @@
         <field name="model">hospital.patient</field>
         <field name="arch" type="xml">
             <list string="Patients">
-                <field name="name"/>
                 <field name="patient_code"/>
-                <field name="age"/>
+                <field name="name"/>
                 <field name="gender"/>
+                <field name="age"/>
                 <field name="phone"/>
-                <field name="email"/>
-                <field name="date_of_birth"/>
                 <field name="active"/>
             </list>
         </field>
     </record>
-
     <!-- PATIENT FORM VIEW -->
     <record id="view_hospital_patient_form" model="ir.ui.view">
         <field name="name">hospital.patient.form</field>
@@ -30,25 +27,33 @@
                             <field name="name"/>
                         </h1>
                     </div>
-                    <group>
+                    <!-- PATIENT INFORMATION -->
+                    <group string="Patient Information">
                         <group>
                             <field name="patient_code"/>
                             <field name="age"/>
                             <field name="gender"/>
-                            <field name="active"/>
                         </group>
                         <group>
-                            <field name="phone"/>
-                            <field name="email"/>
                             <field name="date_of_birth"/>
+                            <field name="active"/>
                         </group>
                     </group>
-                    <group>
+                    <!-- CONTACT INFORMATION -->
+                    <group string="Contact Information">
+                        <group>
+                            <field name="phone"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                    <!-- ADDITIONAL INFORMATION -->
+                    <group string="Additional Information">
                         <field name="notes"/>
                     </group>
                 </sheet>
             </form>
         </field>
     </record>
-
 </odoo>
