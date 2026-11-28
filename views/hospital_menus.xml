@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- ================================= -->
+    <!-- PATIENT WINDOW ACTION             -->
+    <!-- ================================= -->
+    <record id="action_hospital_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ================================= -->
+    <!-- LABORATORY WINDOW ACTION          -->
+    <!-- ================================= -->
+    <record id="action_hospital_lab_test" model="ir.actions.act_window">
+        <field name="name">Laboratory Tests</field>
+        <field name="res_model">hospital.lab.test</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ================================= -->
+    <!-- HOSPITAL MAIN MENU                -->
+    <!-- ================================= -->
+
+    <menuitem id="menu_hospital_management"
+              name="Hospital Management"
+              sequence="10"/>
+
+    <!-- PATIENTS MENU -->
+
+    <menuitem id="menu_hospital_patient"
+              name="Patients"
+              parent="menu_hospital_management"
+              action="action_hospital_patient"
+              sequence="20"/>
+
+
+    <!-- ================================= -->
+    <!-- LABORATORY MAIN MENU              -->
+    <!-- ================================= -->
+
+    <!-- LAB TESTS MENU -->
+    <menuitem id="menu_hospital_lab_test"
+              name="Lab Tests"
+              parent="menu_hospital_management"
+              action="action_hospital_lab_test"
+              sequence="20"/>
+
+</odoo>
