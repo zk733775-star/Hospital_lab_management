@@ -56,4 +56,59 @@
             </form>
         </field>
     </record>
+
+
+    <!-- PATIENT SEARCH VIEW -->
+    <record id="view_hospital_patient_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search string="Search Patients">
+                <!-- SEARCH FIELDS -->
+                <field name="name" string="Patient Name"/>
+                <field name="patient_code" string="Patient Code"/>
+                <field name="phone" string="Phone Number"/>
+                <field name="email" string="Email"/>
+                <separator/>
+
+                <filter
+                        name="active_patients"
+                        string="Active Patients"
+                        domain="[('active', '=', True)]"
+                />
+                <filter
+                        name="archived_patients"
+                        string="Archived Patients"
+                        domain="[('active', '=', False)]"
+                />
+
+                <!-- GENDER FILTERS -->
+                <separator/>
+                <filter
+                        name="male_patients"
+                        string="Male Patients"
+                        domain="[('gender', '=', 'male')]"
+                />
+                <filter
+                        name="female_patients"
+                        string="Female Patients"
+                        domain="[('gender', '=', 'female')]"
+                />
+                <!-- AGE FILTERS -->
+                <separator/>
+
+                <filter
+                        name="younger_patients"
+                        string="Younger Patients (Under 18)"
+                        domain="[('age', '&lt;', 18)]"
+                />
+                <filter
+                        name="older_patients"
+                        string="Older Patients (18 and Above)"
+                        domain="[('age', '&gt;=', 18)]"
+                />
+            </search>
+        </field>
+    </record>
+
 </odoo>

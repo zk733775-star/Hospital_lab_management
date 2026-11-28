@@ -45,4 +45,27 @@
             </form>
         </field>
     </record>
+
+
+    <!-- LABORATORY TEST SEARCH VIEW -->
+    <record id="view_hospital_lab_test_search" model="ir.ui.view">
+        <field name="name">hospital.lab.test.search</field>
+        <field name="model">hospital.lab.test</field>
+        <field name="arch" type="xml">
+            <search string="Search Laboratory Tests">
+                <!-- SEARCH FIELDS -->
+                <field name="name" string="Test Name"/>
+                <field name="test_code" string="Test Code"/>
+                <!-- STATUS FILTERS -->
+                <separator/>
+                <filter name="active_tests"
+                        string="Active Tests"
+                        domain="[('active', '=', True)]"/>
+
+                <filter name="archived_tests"
+                        string="Archived Tests"
+                        domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
 </odoo>
