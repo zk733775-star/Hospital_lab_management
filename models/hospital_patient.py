@@ -50,3 +50,13 @@ class HospitalPatient(models.Model):
     notes = fields.Text(
         string='Notes'
     )
+
+    doctor_id = fields.Many2one(
+        'hospital.doctor',
+        string='Doctor'
+    )
+    lab_request_ids = fields.One2many(
+        'hospital.lab.request',
+        'patient_id',
+        string='Laboratory Requests'
+    )

@@ -12,6 +12,7 @@
                 <field name="age"/>
                 <field name="phone"/>
                 <field name="active"/>
+                <field name="doctor_id"/>
             </list>
         </field>
     </record>
@@ -46,12 +47,24 @@
                         </group>
                         <group>
                             <field name="email"/>
+                            <field name="doctor_id"/>
                         </group>
                     </group>
                     <!-- ADDITIONAL INFORMATION -->
                     <group string="Additional Information">
                         <field name="notes"/>
                     </group>
+                    <notebook>
+                        <page string="Laboratory Requests">
+                            <field name="lab_request_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="doctor_id"/>
+                                    <field name="request_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

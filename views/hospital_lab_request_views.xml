@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- LAB REQUEST LIST VIEW -->
+    <record id="view_hospital_lab_request_list" model="ir.ui.view">
+        <field name="name">hospital.lab.request.list</field>
+        <field name="model">hospital.lab.request</field>
+        <field name="arch" type="xml">
+            <list string="Laboratory Requests">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="request_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- LAB REQUEST FORM VIEW -->
+    <record id="view_hospital_lab_request_form" model="ir.ui.view">
+        <field name="name">hospital.lab.request.form</field>
+        <field name="model">hospital.lab.request</field>
+        <field name="arch" type="xml">
+            <form string="Laboratory Request">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group string="Request Information">
+                        <field name="request_date"/>
+                        <field name="patient_id"/>
+                        <field name="doctor_id"/>
+                        <field name="test_ids"
+                               widget="many2many_tags"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>
